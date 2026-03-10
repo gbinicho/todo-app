@@ -1,0 +1,158 @@
+// todo.component.scss
+.todo-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    h1 {
+        margin: 0 0 1.5rem;
+        color: #333;
+        font-size: 2rem;
+        text-align: center;
+    }
+}
+
+.add-todo {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+
+    .todo-input {
+        flex: 1;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+    }
+
+    .add-button {
+        padding: 0.75rem 1.5rem;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background: #0056b3;
+        }
+
+        &:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+
+    button {
+        padding: 0.5rem 1rem;
+        background: none;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            background: #f0f0f0;
+        }
+
+        &.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+    }
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f9f9f9;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background: #f0f0f0;
+    }
+
+    &.completed {
+        .todo-title {
+            text-decoration: line-through;
+            color: #888;
+        }
+    }
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.todo-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.todo-title {
+    font-size: 1rem;
+    color: #333;
+}
+
+.todo-date {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.delete-button {
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        color: #dc3545;
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+    font-style: italic;
+}

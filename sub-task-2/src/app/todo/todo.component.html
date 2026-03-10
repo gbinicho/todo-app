@@ -1,1 +1,62 @@
 <!-- Todo Code -->
+<!-- todo.component.html -->
+<div class="todo-container">
+    <h1>Todo List</h1>
+
+    <!-- Add Todo Form -->
+    <div class="add-todo">
+        <input
+            type="text"
+            [(ngModel)]="newTodoTitle"
+            (keyup.enter)="addTodo()"
+            placeholder="Add a new todo..."
+            class="todo-input"
+        >
+        <button (click)="addTodo()" class="add-button">Add</button>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filters">
+        <button
+            [class.active]="filter === 'all'"
+            (click)="setFilter('all')"
+        >
+            All ({{ todos().length }})
+        </button>
+        <button
+            [class.active]="filter === 'active'"
+            (click)="setFilter('active')"
+        >
+            Active ({{ activeCount }})
+        </button>
+        <button
+            [class.active]="filter === 'completed'"
+            (click)="setFilter('completed')"
+        >
+            Completed ({{ completedCount }})
+        </button>
+    </div>
+
+    <!-- Todo List -->
+    <div class="todo-list">
+        @for (todo of filteredTodos; track todo.id) {
+            <div class="todo-item" [class.completed]="todo.completed">
+                <input
+                    type="checkbox"
+                    [checked]="todo.completed"
+                    (change)="toggleTodo(todo.id)"
+                    class="todo-checkbox"
+                >
+                <div class="todo-content">
+                    <span class="todo-title">{{ todo.title }}</span>
+                    <span class="todo-date">{{ todo.createdDate | date:'mediumDate' }}</span>
+                </div>
+                <button (click)="deleteTodo(todo.id)" class="delete-button">×</button>
+            </div>
+        } @empty {
+            <div class="empty-state">
+                No todos found
+            </div>
+        }
+    </div>
+</div>
