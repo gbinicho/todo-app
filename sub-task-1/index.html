@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Vanilla JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="todo-container">
+    <header class="todo-header">
+        <h1>Todo List</h1>
+        <p class="todo-subtitle">Manage your tasks efficiently</p>
+    </header>
+
+    <!-- Add Todo Form -->
+    <div class="add-todo">
+        <input
+                type="text"
+                id="newTodoInput"
+                placeholder="What needs to be done?"
+                class="todo-input"
+        >
+        <button
+                id="addTodoBtn"
+                class="add-button"
+        >
+            Add Task
+        </button>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">
+            All <span class="count" id="allCount">(0)</span>
+        </button>
+        <button class="filter-btn" data-filter="active">
+            Active <span class="count" id="activeCount">(0)</span>
+        </button>
+        <button class="filter-btn" data-filter="completed">
+            Completed <span class="count" id="completedCount">(0)</span>
+        </button>
+    </div>
+
+    <!-- Todo List -->
+    <div class="todo-list" id="todoList">
+        <!-- Todos will be dynamically added here -->
+    </div>
+
+    <!-- Footer with stats -->
+    <footer class="todo-footer" id="todoFooter">
+        <span class="items-left" id="itemsLeft">0 items left</span>
+        <button class="clear-completed" id="clearCompleted">
+            Clear completed
+        </button>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
